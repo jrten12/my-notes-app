@@ -1,0 +1,13 @@
+# Netlify picks up this repo: New site → import from Git → use build command below.
+# Add these in Site configuration → Environment variables (same names as .env.example):
+#   DATABASE_URL, DIRECT_URL, ANTHROPIC_API_KEY, NEXT_PUBLIC_SITE_URL, RESEND_API_KEY,
+#   EMAIL_FROM, PARTNER_ALERT_EMAIL, PARTNER_PASSWORD, SESSION_SECRET
+
+[build]
+  command = "npm run build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "20"

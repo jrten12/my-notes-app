@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled (Transaction pooler port 6543) for Netlify/serverless — see Supabase "Connection string" → Transaction mode.
+  url       = env("DATABASE_URL")
+  // Direct (port 5432) — required for `prisma migrate deploy` against Supabase; same as DATABASE_URL for local Postgres.
+  directUrl = env("DIRECT_URL")
+}
+
+model IntakeSession {
+  id              String   @id @default(cuid())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  messages        String   @default("[]")
+  profile         String   @default("{}")
+  exchangeCount   Int      @default(0)
+  status          String   @default("in_progress")
+  firmName        String?
+  prospectEmail   String?
+  pricing         String?
+  summary         String?
+  partnerNotes    String?
+  partnerStatus   String   @default("new")
+}
